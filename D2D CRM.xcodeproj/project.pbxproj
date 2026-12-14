@@ -11,6 +11,11 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+        11ABCD00CAFE123456789012 /* HailKit */ = {
+            isa = PBXFileSystemSynchronizedRootGroup;
+            path = "HailKit";
+            sourceTree = "<group>";
+        };
 		3682F5DE2E73A7DD006F6E8B /* D2D CRM */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "D2D CRM";
@@ -33,6 +38,7 @@
 			isa = PBXGroup;
 			children = (
 				3682F5DE2E73A7DD006F6E8B /* D2D CRM */,
+				11ABCD00CAFE123456789012 /* HailKit */,
 				3682F5DD2E73A7DD006F6E8B /* Products */,
 			);
 			sourceTree = "<group>";
@@ -62,6 +68,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				3682F5DE2E73A7DD006F6E8B /* D2D CRM */,
+				11ABCD00CAFE123456789012 /* HailKit */,
 			);
 			name = "D2D CRM";
 			packageProductDependencies = (
@@ -299,6 +306,10 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
+                SWIFT_OBJC_BRIDGING_HEADER = "HailKit/Mesh.h";
+                OTHER_LDFLAGS = "$(inherited) -lz";
+                ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+                INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Show your location relative to nearby hail estimates.";
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				XROS_DEPLOYMENT_TARGET = 26.0;
 			};
@@ -359,6 +370,10 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
+                SWIFT_OBJC_BRIDGING_HEADER = "HailKit/Mesh.h";
+                OTHER_LDFLAGS = "$(inherited) -lz";
+                ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+                INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Show your location relative to nearby hail estimates.";
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				XROS_DEPLOYMENT_TARGET = 26.0;
 			};

@@ -2,7 +2,7 @@ import SwiftUI
 import MapKit
 import CoreLocation
 
-struct PickLocationView: View {
+struct AlternatePickLocationView: View {
     let initialCoordinate: CLLocationCoordinate2D
     let onPick: (CLLocationCoordinate2D) -> Void
 
@@ -22,22 +22,9 @@ struct PickLocationView: View {
             Map(position: $position) {
                 UserAnnotation()
             }
-            .onMapCameraChange { _ in
-                // Try to infer the center coordinate from the current camera/region
-                switch position {
-                case .automatic:
-                    break
-                case .region(let region):
-                    currentCoordinate = region.center
-                case .userLocation(let fallback):
-                    if let fallback = fallback { currentCoordinate = fallback.center }
-                case .camera(let camera):
-                    currentCoordinate = camera.centerCoordinate
-                @unknown default:
-                    break
-                }
+            .onMapCameraChange { context in
+                currentCoordinate = context.region.center
             }
-            .interactionModes(.all)
 
             Image(systemName: "mappin.circle.fill")
                 .font(.system(size: 28))
@@ -66,5 +53,5 @@ struct PickLocationView: View {
 }
 
 #Preview {
-    PickLocationView(initialCoordinate: CLLocationCoordinate2D(latitude: 37.3349, longitude: -122.0090)) { _ in }
+    AlternatePickLocationView(initialCoordinate: CLLocationCoordinate2D(latitude: 37.3349, longitude: -122.0090)) { _ in }
 }

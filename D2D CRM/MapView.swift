@@ -5,6 +5,7 @@ import CoreLocation
 
 struct MapView: View {
     @EnvironmentObject private var store: LeadRepositoryStore
+    @StateObject private var hail = HailLayer()
     @State private var mapPosition: MapCameraPosition = .automatic
     @State private var selectedStatus: LeadStatus? = nil
     @State private var showingAddSheet = false
@@ -41,10 +42,19 @@ struct MapView: View {
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
             Map(position: $mapPosition) {
+                ForEach(hail.patches) { patch in
+                    MapPolygon(coordinates: patch.corners)
+                        .foregroundStyle(HailLayer.colors[patch.band].opacity(hail.opacity))
+                }
                 UserAnnotation()
                 ForEach(displayedLeads, id: \.id) { lead in
                     annotation(for: lead)
                 }
+            }
+            .onMapCameraChange { context in hail.visible(context.region) }
+            .overlay(alignment: .topLeading) {
+                HailControls(layer: hail, position: $mapPosition)
+                    .padding(.leading, 12).padding(.top, 8).padding(.trailing, 54)
             }
             .mapControls {
                 MapUserLocationButton()
@@ -157,6 +167,14 @@ struct MapView: View {
                             Text(lead.status.title).bold()
                         }
                     }
+                    if hail.enabled, let scan = hail.frame, scan.window == hail.window {
+                        Section("NOAA hail estimate") {
+                            Text(scan.reading(coordinate(for: lead)))
+                            Text("\(scan.window.name) · \(scan.date.formatted()) · ~1 km grid")
+                                .font(.caption).foregroundStyle(.secondary)
+                            if let warning = hail.warning { Text(warning).foregroundStyle(.orange) }
+                        }
+                    }
                     Section("Contact") {
                         Button {
                             openInMaps(lead)
@@ -267,6 +285,7 @@ struct MapView: View {
                     quickSet(status, for: lead)
                 }
             )
+            .onTapGesture { selectedLead = lead }
         }
     }
 
@@ -312,7 +331,7 @@ struct MapView: View {
             }
             .scaleEffect(isDragging ? 1.6 : 1.0)
             .gesture(
-                DragGesture(minimumDistance: 0)
+                DragGesture(minimumDistance: 8)
                     .onChanged { value in
                         dragOffset = value.translation
                         if let newCoord = coordinateFromDrag(translation: dragOffset) {
